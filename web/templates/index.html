@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>灯下读财报 · FinRAG</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="回到首页">
+      <span class="seal">财</span>
+      <span><b>灯下读财报</b><small>FinRAG · 第三课作业 A</small></span>
+    </a>
+    <div class="library-meta">
+      <span><strong id="stat-docs">12</strong> 家白酒公司</span>
+      <i></i>
+      <span><strong id="stat-pages">—</strong> 页 PDF</span>
+      <i></i>
+      <span><strong id="stat-chunks">—</strong> 个证据块</span>
+      <span class="offline-pill"><span class="pulse"></span>本地可复核</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">EVIDENCE FIRST <span>／</span> 2024 白酒年报</p>
+        <h1>把知识放进库里，<br><em>问一句，找到那一页。</em></h1>
+        <p class="lede">同一批财报，先不急着微调。看哪些问题单靠检索就能回答，哪些必须把证据摆到同一张桌上。</p>
+      </div>
+      <div class="method-card">
+        <div class="method-title">一条问题，两条检索路</div>
+        <div class="method-row"><span class="method-index">01</span><span><b>BM25 · jieba</b><small>公司名、科目名、精确数字</small></span><span class="line-keyword"></span></div>
+        <div class="method-row"><span class="method-index">02</span><span><b>向量基线</b><small>768 维哈希 TF-IDF · 非神经嵌入</small></span><span class="line-vector"></span></div>
+        <div class="method-row"><span class="method-index">03</span><span><b>RRF 融合</b><small>按名次合并，再逐块看原文</small></span><span class="line-rrf"></span></div>
+      </div>
+    </section>
+
+    <section class="ask-panel" aria-label="提问">
+      <form id="ask-form">
+        <label for="question" class="sr-only">输入关于年报的问题</label>
+        <div class="question-row">
+          <span class="qmark">问</span>
+          <input id="question" name="q" autocomplete="off" maxlength="180"
+                 placeholder="例如：贵州茅台 2024 年营业收入是多少？" required>
+          <button type="submit" id="submit-btn">查年报 <span>↗</span></button>
+        </div>
+        <div class="controls">
+          <label>检索路径
+            <select id="retriever">
+              <option value="hybrid">混合 · RRF</option>
+              <option value="bm25">仅 BM25</option>
+              <option value="dense">仅向量基线</option>
+            </select>
+          </label>
+          <label>公司范围
+            <select id="scope"><option value="">全部公司</option></select>
+          </label>
+          <span class="controls-note">原文检索 + 确定性短答 / 不调用外部生成模型 / 出处可点开 PDF</span>
+        </div>
+      </form>
+      <div class="examples" id="examples" aria-label="示例问题"></div>
+    </section>
+
+    <section id="empty-state" class="empty-state">
+      <div class="empty-num">10<sup>题</sup></div>
+      <div>
+        <h2>一份可以拆穿的答案</h2>
+        <p>每题都留下：召回了哪些块、答没答对、错在哪。页面只把原文摆出来；算错、没召回，也会留在实验记录里。</p>
+      </div>
+    </section>
+
+    <section id="result" class="result hidden" aria-live="polite">
+      <div class="result-main">
+        <div class="answer-card">
+          <div class="answer-topline"><span class="kicker-dot"></span><span>回答</span><span class="answer-mode" id="answer-mode">抽取式短答</span></div>
+          <div id="answer-text" class="answer-text"></div>
+          <div id="answer-bullets" class="answer-bullets"></div>
+          <div id="answer-caveat" class="answer-caveat"></div>
+          <div id="citation-row" class="citation-row"></div>
+        </div>
+        <div class="route-card">
+          <div class="route-title">这次是怎么查到的</div>
+          <div id="route-summary" class="route-summary"></div>
+          <div id="route-pipeline" class="route-pipeline"></div>
+        </div>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-head">
+          <div><span class="eyebrow">RETRIEVED EVIDENCE</span><h2>召回证据</h2></div>
+          <p id="evidence-subtitle">Top 5 · 按融合名次排序</p>
+        </div>
+        <div id="hits" class="hit-list"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>灯下读财报 / FinRAG</span>
+    <span>范围：12 家 A 股白酒公司 · 2024 年年度报告 · 巨潮资讯原文</span>
+    <span>仅作课程实验，不构成投资建议</span>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Secrets — only .env.example is tracked
+.env
+.env.*
+!.env.example
+
+# Large source PDFs: download with the documented script
+data/reports/pdf/
+data/reports/*.part
+*.pdf
+
+# Rebuildable page cache / local environments / experiments
+data/processed/_pages/
+.models/
+.deps/
+.venv/
+build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Keep the final recorded source artifacts
+!deliverables/*.pdf

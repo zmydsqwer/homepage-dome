@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "hand-verified reference facts, not model outputs",
+  "method": "Two-pass reading of each FY2024 annual report's 主要会计数据 table; values transcribed in yuan exactly as disclosed. Used only by the transparent template responder after the matching evidence page has been retrieved. It is never added to the indexes as hidden context.",
+  "currency": "CNY",
+  "amounts_in": "yuan",
+  "companies": [
+    {"name":"贵州茅台","code":"600519","aliases":["贵州茅台","茅台"],"revenue_yuan":170899152276.34,"revenue_yoy_pct":15.71,"net_profit_yuan":86228146421.62,"net_profit_yoy_pct":15.38,"financial_page":5},
+    {"name":"五粮液","code":"000858","aliases":["五粮液"],"revenue_yuan":89175178322.70,"revenue_yoy_pct":7.09,"net_profit_yuan":31853172533.98,"net_profit_yoy_pct":5.44,"financial_page":7},
+    {"name":"泸州老窖","code":"000568","aliases":["泸州老窖","老窖"],"revenue_yuan":31196248208.33,"revenue_yoy_pct":3.19,"net_profit_yuan":13472986476.01,"net_profit_yoy_pct":1.71,"financial_page":8,"rd_total_yuan":280166160.16,"rd_revenue_ratio_pct":0.90,"rd_yoy_pct":4.74,"rd_page":23},
+    {"name":"山西汾酒","code":"600809","aliases":["山西汾酒","汾酒"],"revenue_yuan":36010992321.46,"revenue_yoy_pct":12.79,"net_profit_yuan":12242884323.77,"net_profit_yoy_pct":17.29,"financial_page":5},
+    {"name":"洋河股份","code":"002304","aliases":["洋河股份","洋河"],"revenue_yuan":28876296993.56,"revenue_yoy_pct":-12.83,"net_profit_yuan":6673388602.12,"net_profit_yoy_pct":-33.37,"financial_page":7,"revenue_reason_page":13},
+    {"name":"古井贡酒","code":"000596","aliases":["古井贡酒","古井贡","古井"],"revenue_yuan":23577928065.99,"revenue_yoy_pct":16.41,"net_profit_yuan":5517251073.10,"net_profit_yoy_pct":20.22,"financial_page":7},
+    {"name":"今世缘","code":"603369","aliases":["今世缘"],"revenue_yuan":11544389358.58,"revenue_yoy_pct":14.32,"net_profit_yuan":3411925268.61,"net_profit_yoy_pct":8.80,"financial_page":5},
+    {"name":"迎驾贡酒","code":"603198","aliases":["迎驾贡酒","迎驾"],"revenue_yuan":7343769059.38,"revenue_yoy_pct":8.46,"net_profit_yuan":2589270150.76,"net_profit_yoy_pct":13.45,"financial_page":5},
+    {"name":"口子窖","code":"603589","aliases":["口子窖"],"revenue_yuan":6014705362.71,"revenue_yoy_pct":0.89,"net_profit_yuan":1655274754.95,"net_profit_yoy_pct":-3.83,"financial_page":5},
+    {"name":"舍得酒业","code":"600702","aliases":["舍得酒业","舍得"],"revenue_yuan":5357069110.11,"revenue_yoy_pct":-24.41,"net_profit_yuan":345774519.36,"net_profit_yoy_pct":-80.46,"financial_page":6},
+    {"name":"水井坊","code":"600779","aliases":["水井坊"],"revenue_yuan":5216763719.24,"revenue_yoy_pct":5.32,"net_profit_yuan":1341028977.40,"net_profit_yoy_pct":5.69,"financial_page":6},
+    {"name":"老白干酒","code":"600559","aliases":["老白干酒","老白干","衡水老白干"],"revenue_yuan":5357503866.29,"revenue_yoy_pct":1.91,"net_profit_yuan":787098492.78,"net_profit_yoy_pct":18.19,"financial_page":6}
+  ]
+}

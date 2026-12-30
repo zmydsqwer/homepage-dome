@@ -1,0 +1,14 @@
+# Minimal runtime for the shipped, fully local baseline
+numpy>=1.26
+PyMuPDF==1.24.11
+
+# Optional only — the app falls back to Python's http.server without Flask.
+# Flask>=3.0
+#
+# Optional neural dense encoder (this run used the dependency-free hashed
+# TF-IDF vector baseline because the environment could not install FastEmbed).
+# fastembed>=0.4
+
+# Reproducing the two PNG page renders and the one-page PDF conclusion.
+Pillow>=10
+reportlab==5.2.0

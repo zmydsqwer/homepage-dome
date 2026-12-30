@@ -1,0 +1,11 @@
+{
+  "model": "hashed-tfidf-v1",
+  "backend": "hashed-tfidf",
+  "rows": 8993,
+  "dim": 768,
+  "normalized": true,
+  "seconds": 3.9,
+  "chunks_file": "chunks.jsonl",
+  "cache_dir": ".models (not committed)",
+  "note": "No network is required at query time when .models is present; otherwise FastEmbed downloads the public model."
+}
